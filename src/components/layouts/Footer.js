@@ -1,7 +1,17 @@
+'use client';
+
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import Container from './Container';
 
 const Footer = () => {
+  const pathname = usePathname();
+  
+  // Hide footer on login and welcome pages
+  if (pathname === '/login' || pathname === '/welcome') {
+    return null;
+  }
+
   return (
     <footer className="py-8 bg-white dark:bg-black border-t border-zinc-200 dark:border-zinc-800">
       <Container>

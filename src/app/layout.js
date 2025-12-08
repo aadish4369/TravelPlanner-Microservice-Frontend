@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Header from "@/components/layouts/Header";
+import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import StoreProvider from "@/store/StoreProvider";
 import "./globals.css";
@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
         <StoreProvider>
-          <Header />
+          <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />
         </StoreProvider>
