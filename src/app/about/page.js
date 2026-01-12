@@ -12,7 +12,7 @@ export default function About() {
         <div className="flex flex-col gap-8">
           <div>
             <h1 className="text-4xl font-bold mb-4 text-black dark:text-zinc-50">About Tranzo UI</h1>
-            <div className="h-1 w-24 bg-blue-600 mb-8"></div>
+            <div className="h-1 w-24 bg-[#c14646] mb-8"></div>
           </div>
           
           <div className="prose dark:prose-invert max-w-none">

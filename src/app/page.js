@@ -10,12 +10,9 @@ export default function Home() {
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      router.push('/profile');
-    } else {
-      router.push('/login');
-    }
-  }, [isAuthenticated, router]);
+    // Always redirect to /home page
+    router.push('/home');
+  }, [router]);
 
   return null;
 }

@@ -8,9 +8,9 @@ const Button = ({
   ...props 
 }) => {
   const variants = {
-    primary: 'bg-foreground text-background hover:bg-[#383838] dark:hover:bg-[#ccc] transition-colors',
-    secondary: 'border border-solid border-black/[.08] hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] transition-colors',
-    outline: 'border border-zinc-300 hover:border-zinc-400 bg-transparent dark:border-zinc-700 dark:hover:border-zinc-600 transition-colors',
+    primary: 'bg-[#c14646] text-white hover:bg-[#a83838] transition-colors shadow-md hover:shadow-lg',
+    secondary: 'bg-[#ddd1c9] text-gray-800 hover:bg-[#c9beb6] transition-colors border border-[#c9beb6]',
+    outline: 'border-2 border-[#c14646] text-[#c14646] hover:bg-[#c14646] hover:text-white bg-transparent transition-colors',
   };
   
   const sizes = {

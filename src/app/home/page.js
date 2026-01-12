@@ -22,10 +22,8 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState('available'); // 'available' or 'my-pals'
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      router.push('/login');
-      return;
-    }
+    // Allow viewing home page without authentication
+    // Users can browse but will need to login for full features
 
     // Get name from profile
     const name = profile.first_name || auth.mobileNumber || 'User';
@@ -122,30 +120,141 @@ export default function HomePage() {
     return myTravelPals.some(tp => tp.id === travelerId);
   };
 
-  if (!isAuthenticated) {
-    return null;
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-12">
-      <Container className="max-w-6xl">
-        {/* Welcome Section */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6 border border-gray-100">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full mb-4 shadow-lg">
-              <span className="text-3xl font-bold text-white">
-                {userName.charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
-              Hello {userName}!
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f0ed] via-white to-[#f0e9e3]">
+      {/* Hero Banner Section - Full Width */}
+      <div className="relative w-full overflow-hidden">
+        {/* Banner Image */}
+        <img 
+          src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80"
+          alt="Travel Adventure"
+          className="w-full h-[60vh] object-cover"
+        />
+        
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        
+        {/* Content Overlay */}
+        <div className="absolute inset-0 flex items-center">
+          <div className="px-6 md:px-16 lg:px-24 max-w-2xl">
+            {/* Greeting */}
+            {isAuthenticated && (
+              <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-4">
+                <div className="w-8 h-8 bg-[#c14646] rounded-full flex items-center justify-center">
+                  <span className="text-sm font-bold text-white">
+                    {userName.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+                <span className="text-white font-medium">Hello, {userName}!</span>
+              </div>
+            )}
+            
+            {/* Main Heading */}
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-3 leading-tight">
+              {isAuthenticated 
+                ? 'Ready for your next adventure?'
+                : 'Explore the World Together'
+              }
             </h1>
-            <p className="text-lg text-gray-600">
-              Connect with fellow travelers and build your travel network
+            
+            {/* Subtext */}
+            <p className="text-white/90 text-base md:text-lg lg:text-xl mb-6">
+              {isAuthenticated 
+                ? 'Connect with fellow travelers and build your travel network'
+                : 'Find travel companions, book trips, and create unforgettable memories'
+              }
             </p>
+            
+            {/* Quick Stats */}
+            <div className="flex gap-8">
+              <div className="text-center">
+                <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">50K+</p>
+                <p className="text-xs md:text-sm text-white/70">Travelers</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">100+</p>
+                <p className="text-xs md:text-sm text-white/70">Destinations</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">4.8★</p>
+                <p className="text-xs md:text-sm text-white/70">Rating</p>
+              </div>
+            </div>
           </div>
         </div>
+        
+        {/* Promo Badge */}
+        <div className="absolute top-4 right-4 md:top-6 md:right-6 bg-[#c14646] text-white px-4 py-2 rounded-lg shadow-lg">
+          <p className="text-xs font-semibold">NEW YEAR SPECIAL</p>
+          <p className="text-lg md:text-xl font-bold">Up to ₹1000 OFF*</p>
+        </div>
+      </div>
 
+      {/* Filter Bar */}
+      <div className="max-w-5xl mx-auto px-4 -mt-8 relative z-10 mb-8">
+        <div className="bg-white rounded-2xl shadow-xl p-4 md:py-4 md:px-6 border border-gray-100">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-0">
+            {/* Filters */}
+            <div className="flex flex-col md:flex-row md:items-center flex-1 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+              {/* Location */}
+              <div className="flex items-center gap-3 py-3 md:py-0 md:px-4 hover:bg-gray-50 transition-colors cursor-pointer flex-1">
+                <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-900">Location</p>
+                  <p className="text-xs text-gray-400 truncate">Where are you going?</p>
+                </div>
+              </div>
+
+              {/* Budget Range */}
+              <div className="flex items-center gap-3 py-3 md:py-0 md:px-4 hover:bg-gray-50 transition-colors cursor-pointer flex-1">
+                <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-900">Budget Range</p>
+                  <p className="text-xs text-gray-400 truncate">Add budget</p>
+                </div>
+              </div>
+
+              {/* Dates */}
+              <div className="flex items-center gap-3 py-3 md:py-0 md:px-4 hover:bg-gray-50 transition-colors cursor-pointer flex-1">
+                <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-900">Dates</p>
+                  <p className="text-xs text-gray-400 truncate">Add date</p>
+                </div>
+              </div>
+
+              {/* Tags */}
+              <div className="flex items-center gap-3 py-3 md:py-0 md:px-4 hover:bg-gray-50 transition-colors cursor-pointer flex-1">
+                <svg className="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-gray-900">Tags</p>
+                  <p className="text-xs text-gray-400 truncate">Adventure, Luxury...</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Search Button */}
+            <div className="flex justify-center md:justify-end md:pl-4">
+              <button className="w-12 h-12 flex items-center justify-center bg-[#c14646] hover:bg-[#a83838] text-white rounded-full transition-colors shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Container className="max-w-6xl pb-8">
         {/* Travel Pals Section */}
         <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
           <div className="flex items-center justify-between mb-6">
@@ -153,8 +262,8 @@ export default function HomePage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Travel Pals</h2>
               <p className="text-gray-600">Connect with travelers from around the world</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-12 h-12 bg-[#f0e9e3] rounded-full flex items-center justify-center">
+              <svg className="w-6 h-6 text-[#c14646]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
@@ -166,28 +275,30 @@ export default function HomePage() {
               onClick={() => setActiveTab('available')}
               className={`px-6 py-3 font-medium text-sm transition-colors ${
                 activeTab === 'available'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
+                  ? 'text-[#c14646] border-b-2 border-[#c14646]'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               Available Travelers ({availableTravelers.length})
             </button>
-            <button
-              onClick={() => setActiveTab('my-pals')}
-              className={`px-6 py-3 font-medium text-sm transition-colors ${
-                activeTab === 'my-pals'
-                  ? 'text-blue-600 border-b-2 border-blue-600'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              My Travel Pals ({myTravelPals.length})
-            </button>
+            {isAuthenticated && (
+              <button
+                onClick={() => setActiveTab('my-pals')}
+                className={`px-6 py-3 font-medium text-sm transition-colors ${
+                  activeTab === 'my-pals'
+                    ? 'text-[#c14646] border-b-2 border-[#c14646]'
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                My Travel Pals ({myTravelPals.length})
+              </button>
+            )}
           </div>
 
           {/* Content */}
           {loadingTravelers ? (
             <div className="text-center py-12">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#c14646]"></div>
               <p className="mt-4 text-gray-600">Loading travelers...</p>
             </div>
           ) : activeTab === 'available' ? (
@@ -219,7 +330,7 @@ export default function HomePage() {
                       {traveler.interests.slice(0, 3).map((interest, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full"
+                          className="px-2 py-1 text-xs bg-[#f0e9e3] text-[#c14646] rounded-full"
                         >
                           {interest}
                         </span>
@@ -234,8 +345,14 @@ export default function HomePage() {
                       </div>
                     ) : (
                       <Button
-                        onClick={() => handleAddTravelPal(traveler.id)}
-                        disabled={loading}
+                        onClick={() => {
+                          if (!isAuthenticated) {
+                            alert('Please login to add travel pals');
+                            return;
+                          }
+                          handleAddTravelPal(traveler.id);
+                        }}
+                        disabled={loading || !isAuthenticated}
                         className="w-full !h-10 text-sm"
                       >
                         {loading ? 'Adding...' : 'Add as Travel Pal'}
@@ -267,7 +384,7 @@ export default function HomePage() {
                   {myTravelPals.map((pal) => (
                     <div
                       key={pal.id}
-                      className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 border-2 border-blue-200 hover:shadow-lg transition-shadow"
+                      className="bg-gradient-to-br from-[#f0e9e3] to-[#ddd1c9] rounded-xl p-6 border-2 border-[#c14646] hover:shadow-lg transition-shadow"
                     >
                       <div className="flex items-start space-x-4 mb-4">
                         <img
@@ -289,7 +406,7 @@ export default function HomePage() {
                         {pal.interests.slice(0, 3).map((interest, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-1 text-xs bg-blue-200 text-blue-800 rounded-full"
+                            className="px-2 py-1 text-xs bg-[#ddd1c9] text-[#a83838] rounded-full"
                           >
                             {interest}
                           </span>
@@ -318,8 +435,8 @@ export default function HomePage() {
             className="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow text-left"
           >
             <div className="flex items-center space-x-3 mb-2">
-              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-[#f0e9e3] rounded-lg flex items-center justify-center">
+                <svg className="w-5 h-5 text-[#c14646]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
@@ -330,8 +447,8 @@ export default function HomePage() {
 
           <div className="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
             <div className="flex items-center space-x-3 mb-2">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 bg-[#f0e9e3] rounded-lg flex items-center justify-center">
+                <svg className="w-5 h-5 text-[#c14646]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>

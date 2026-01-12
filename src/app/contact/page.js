@@ -13,7 +13,7 @@ export default function Contact() {
         <div className="flex flex-col gap-8">
           <div>
             <h1 className="text-4xl font-bold mb-4 text-black dark:text-zinc-50">Contact Us</h1>
-            <div className="h-1 w-24 bg-blue-600 mb-8"></div>
+            <div className="h-1 w-24 bg-[#c14646] mb-8"></div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

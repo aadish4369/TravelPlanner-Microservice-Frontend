@@ -34,13 +34,13 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f0ed] via-white to-[#f0e9e3] flex items-center justify-center py-12 px-4">
       <Container className="max-w-2xl w-full">
         <div className="bg-white rounded-2xl shadow-2xl p-12 text-center border border-gray-100">
           {/* Animated Welcome Icon */}
           <div className="mb-8 flex justify-center">
             <div className="relative">
-              <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+              <div className="w-24 h-24 bg-[#c14646] rounded-full flex items-center justify-center shadow-lg animate-bounce">
                 <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
@@ -63,8 +63,8 @@ export default function WelcomePage() {
           </p>
 
           {/* Success Details */}
-          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-8 border border-blue-100">
-            <div className="flex items-center justify-center gap-2 text-blue-700 mb-2">
+          <div className="bg-gradient-to-r from-[#f0e9e3] to-[#ddd1c9] rounded-xl p-6 mb-8 border border-[#c14646]">
+            <div className="flex items-center justify-center gap-2 text-[#c14646] mb-2">
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
@@ -97,7 +97,7 @@ export default function WelcomePage() {
             {[...Array(3)].map((_, i) => (
               <div
                 key={i}
-                className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"
+                className="w-2 h-2 bg-[#c14646] rounded-full animate-pulse"
                 style={{ animationDelay: `${i * 0.2}s` }}
               />
             ))}

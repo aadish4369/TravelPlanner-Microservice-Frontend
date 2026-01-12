@@ -217,7 +217,7 @@ export default function ProfilePage() {
                   value={formData.profile_pic_url}
                   onChange={(e) => handleChange('profile_pic_url', e.target.value)}
                   placeholder="Enter image URL"
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                 />
                 <Button
                   type="button"
@@ -254,7 +254,7 @@ export default function ProfilePage() {
                     type="text"
                     value={formData.first_name}
                     onChange={(e) => handleChange('first_name', e.target.value)}
-                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none ${
                       errors.first_name ? 'border-red-300' : 'border-gray-300'
                     }`}
                     required
@@ -273,7 +273,7 @@ export default function ProfilePage() {
                     type="text"
                     value={formData.middle_name}
                     onChange={(e) => handleChange('middle_name', e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                   />
                 </div>
 
@@ -286,7 +286,7 @@ export default function ProfilePage() {
                     type="text"
                     value={formData.last_name}
                     onChange={(e) => handleChange('last_name', e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                   />
                 </div>
 
@@ -300,7 +300,7 @@ export default function ProfilePage() {
                     value={formData.email}
                     onChange={(e) => handleChange('email', e.target.value)}
                     placeholder="your.email@example.com"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                   />
                 </div>
 
@@ -312,7 +312,7 @@ export default function ProfilePage() {
                     id="gender"
                     value={formData.gender}
                     onChange={(e) => handleChange('gender', e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                   >
                     <option value="">Select Gender</option>
                     <option value="MALE">Male</option>
@@ -330,7 +330,7 @@ export default function ProfilePage() {
                     type="date"
                     value={formData.date_of_birth}
                     onChange={(e) => handleChange('date_of_birth', e.target.value)}
-                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none ${
+                    className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none ${
                       errors.date_of_birth ? 'border-red-300' : 'border-gray-300'
                     }`}
                   />
@@ -349,7 +349,7 @@ export default function ProfilePage() {
                     value={formData.location}
                     onChange={(e) => handleChange('location', e.target.value)}
                     placeholder="City, Country"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
                   />
                 </div>
               </div>
@@ -364,7 +364,7 @@ export default function ProfilePage() {
                 onChange={(e) => handleChange('bio', e.target.value)}
                 rows={4}
                 placeholder="Tell us about yourself..."
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none"
               />
             </div>
 

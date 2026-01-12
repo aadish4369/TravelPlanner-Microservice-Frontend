@@ -154,12 +154,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f0ed] via-white to-[#f0e9e3] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full">
         <div className="bg-white rounded-2xl shadow-2xl p-8 sm:p-10 border border-gray-100">
           {/* Logo/Brand Section */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl mb-4 shadow-lg">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#c14646] rounded-2xl mb-4 shadow-lg">
               <span className="text-2xl font-bold text-white">T</span>
             </div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
@@ -194,7 +194,7 @@ export default function LoginPage() {
                   id="countryCode"
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value)}
-                  className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white text-gray-900 font-medium"
+                  className="w-full px-4 py-3.5 border-2 border-[#ddd1c9] rounded-xl focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none transition-all bg-white text-gray-900 font-medium"
                 >
                   <option value="+1">+1 (US/Canada)</option>
                   <option value="+91">+91 (India)</option>
@@ -214,7 +214,7 @@ export default function LoginPage() {
                   value={mobileNumber}
                   onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, ''))}
                   placeholder="1234567890"
-                  className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all text-lg font-medium"
+                  className="w-full px-4 py-3.5 border-2 border-[#ddd1c9] rounded-xl focus:ring-2 focus:ring-[#c14646] focus:border-[#c14646] outline-none transition-all text-lg font-medium"
                   required
                 />
               </div>
@@ -259,9 +259,9 @@ export default function LoginPage() {
                       onFocus={() => setFocusedIndex(index)}
                       className={`w-12 h-14 text-center text-2xl font-bold border-2 rounded-xl transition-all ${
                         focusedIndex === index
-                          ? 'border-blue-500 ring-2 ring-blue-200'
-                          : 'border-gray-300'
-                      } focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200`}
+                          ? 'border-[#c14646] ring-2 ring-[#e8a0a0]'
+                          : 'border-[#ddd1c9]'
+                      } focus:outline-none focus:border-[#c14646] focus:ring-2 focus:ring-[#e8a0a0]`}
                       autoFocus={index === 0}
                     />
                   ))}
@@ -295,7 +295,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={handleResendOtp}
                     disabled={resendTimer > 0 || auth.loading}
-                    className="text-blue-600 hover:text-blue-800 font-medium disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
+                    className="text-[#c14646] hover:text-[#a83838] font-medium disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
                   >
                     {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}
                   </button>
