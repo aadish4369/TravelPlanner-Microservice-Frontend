@@ -1,0 +1,75 @@
+.banner {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: visible;
+}
+
+.imageContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.leftContent {
+  padding: 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.text {
+  font-size: 56px;
+  text-transform: uppercase !important;
+  font-weight: 900;
+  color: #000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.searchbarContainer {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  z-index: 2;
+  padding: 0 40px;
+}

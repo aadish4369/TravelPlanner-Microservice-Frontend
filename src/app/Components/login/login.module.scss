@@ -1,0 +1,137 @@
+.loginContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  flex: 1;
+}
+
+.loginContent h1 {
+  margin: 0 0 20px 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  flex: 1;
+}
+
+.loginForm p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.loginForm input {
+  margin: 0;
+}
+
+.fullWidthInput {
+  width: 100%;
+}
+
+.sendOtpButton {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  padding: 16px 24px;
+  gap: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #E5E7EB;
+  color: #6B7280;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  opacity: 1;
+  margin-bottom: 36px;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.orLoginText {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
+  width: 100%;
+  text-align: center;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary);
+    background-color: #fef2f2;
+  }
+}
+
+.socialIcon {
+  font-size: 20px;
+  color: #333;
+}
+
+.googleLogo {
+  display: block;
+}
+
+.sendOtpButtonActive {
+  background-color: var(--primary);
+  color: white;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--primary-hover);
+  }
+}
+
+.legalText {
+  margin: 0;
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6B7280;
+  line-height: 1.5;
+  width: 500px;
+  max-width: 100%;
+  text-align: center;
+  align-self: center;
+}
+
+.legalLink {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

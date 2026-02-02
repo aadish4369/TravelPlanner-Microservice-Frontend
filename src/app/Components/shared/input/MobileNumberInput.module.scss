@@ -1,0 +1,56 @@
+.mobileInputWrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius);
+  background-color: #fff;
+  padding: 0 16px;
+  min-height: 48px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(242, 95, 97, 0.2);
+  }
+
+  &:hover:not(:focus-within) {
+    border-color: #c0c0c0;
+  }
+}
+
+.countryCode {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  padding-right: 12px;
+  user-select: none;
+}
+
+.separator {
+  font-size: 16px;
+  font-weight: 400;
+  color: #999;
+  padding-right: 12px;
+  user-select: none;
+}
+
+.phoneInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+  background: transparent;
+  padding: 12px 0;
+  min-width: 0;
+
+  &::placeholder {
+    color: #999;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,27 @@
+.secondaryButton {
+  padding: 16px 24px;
+  background-color: #F8D8D0;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transform: skew(-10deg);
+  position: relative;
+
+  & > * {
+    transform: skew(10deg);
+    display: inline-block;
+  }
+
+  &:active {
+    transform: skew(-10deg) scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,59 @@
+.navbar {
+  background-color: white;
+  display: flex;
+  align-items: center;
+  height: 90px;
+  width: 100%;
+  padding: 20px 80px;
+  position: relative;
+}
+.logo {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.centeralElements {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  a {
+    color: #000;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.rightElements {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  font-size: 18px;
+  font-weight: 500;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  svg {
+    font-size: 20px;
+  }
+
+  span {
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}
+.userIcon {
+  font-size: 20px;
+  font-weight: 500;
+}
