@@ -1,0 +1,480 @@
+.form {
+  max-width: 480px;
+
+  &:has(.twoCalendars) {
+    max-width: 560px;
+  }
+}
+
+.formFullWidth {
+  width: 100%;
+  max-width: none;
+}
+
+// Trip sidebar radio buttons (FontAwesome circle-dot icon)
+.stepIcon {
+  font-size: 1.25rem;
+  width: 1em;
+  height: 1em;
+}
+
+.stepIconPending {
+  color: var(--muted-foreground);
+}
+
+.stepIconActive {
+  color: var(--primary);
+}
+
+.stepIconCompleted {
+  color: var(--primary);
+}
+
+.heading {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.headingWithBorder {
+  width: 100%;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  font-size: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.subheading {
+  margin: 0 0 24px 0;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 28px;
+  width: 100%;
+}
+
+.fullWidthField {
+  width: 100%;
+}
+
+.dateRangeRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .inputWrapper,
+  .calendarField {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+.dateRangeTo {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.actionsRight {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.draftButton {
+  padding: 12px 24px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.primaryButton {
+  padding: 12px 24px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.secondaryButton {
+  padding: 12px 24px;
+  background: var(--muted);
+  color: var(--foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--secondary-hover);
+  }
+}
+
+.secondaryButtonWhite {
+  background: white;
+  border: 1px solid var(--border);
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.summary {
+  margin: 0 0 28px 0;
+  padding: 20px;
+  background: var(--muted);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summaryRow {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+
+  dt {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    min-width: 100px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 14px;
+    color: var(--foreground);
+  }
+}
+
+.summarySection {
+  margin-bottom: 28px;
+}
+
+.summarySectionTitle {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.reviewDayList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviewDayCard {
+  padding: 16px;
+  background: var(--muted);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.reviewDayHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reviewDayNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reviewDayDate {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.reviewDayDetails {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reviewDayNotes {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+// Inline field (number, etc.) and required asterisk
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputWrapper .label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.required {
+  color: var(--primary);
+}
+
+.inputWrapper .input {
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 16px;
+  color: var(--foreground);
+  background: var(--background);
+
+  &:focus {
+    outline: none;
+    border-color: var(--ring);
+  }
+}
+
+// Destination photos - full border box, icon + two lines of text
+.photoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.fileInput {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploadBox {
+  width: 100%;
+  min-height: 160px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  background: var(--background);
+
+  &:hover {
+    border-color: var(--primary-hover);
+    background: rgba(242, 95, 97, 0.04);
+  }
+}
+
+.uploadBoxIcon {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.uploadBoxText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--foreground);
+  text-align: center;
+}
+
+.uploadBoxClick {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.uploadBoxHint {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.uploadTrigger {
+  padding: 12px 20px;
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--secondary-hover);
+  }
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+}
+
+.photoPreview {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photoRemove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+  &:hover {
+    background: var(--destructive);
+  }
+}
+
+// Itinerary: two calendars (click to open)
+.twoCalendars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.calendarField {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendarTrigger {
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 15px;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ring);
+  }
+}
+
+.calendarPopover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.calendar {
+  --rdp-accent-color: var(--primary);
+  --rdp-accent-background-color: var(--primary-light);
+}
+
+// Full-width wrapper for ItineraryDayBlocks (form expands when this is present)
+.dayBlocksFullWidth {
+  width: 100%;
+}
+
+.form:has(.dayBlocksFullWidth) {
+  max-width: none;
+}

@@ -2,14 +2,70 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useDispatch } from 'react-redux';
 import styles from './login.module.scss';
 import MobileNumberInput from '../shared/input/MobileNumberInput';
+import OtpReceive from './OtpReceive';
+import ApiService from '@/lib/ApiService';
+import { setUser, setIsLogged } from '@/store/authSlice';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 
-export default function Login() {
+const AUTH_API_BASE = process.env.NEXT_PUBLIC_AUTH_API_URL || 'http://localhost:8080';
+const apiService = new ApiService(AUTH_API_BASE);
+
+export default function Login({ onGoToSignup, onLoginSuccess }) {
+  const dispatch = useDispatch();
   const [phone, setPhone] = useState('');
+  const [step, setStep] = useState('phone');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const isPhoneValid = phone.length === 10;
+
+  const handleSendOtp = async () => {
+    if (!isPhoneValid) return;
+    setError('');
+    setLoading(true);
+    try {
+      await apiService.post('/auth/otp/request', { countryCode: '+91', mobileNumber: phone });
+      setStep('otp');
+    } catch (err) {
+      setError(err?.statusMessage || err?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOtpVerify = async (otp) => {
+    const res = await apiService.post('/auth/otp/verify', {
+      countryCode: '+91',
+      mobileNumber: phone,
+      otp,
+    });
+    const payload = res?.data ?? res;
+    const userExists = payload.userExists === true;
+    const registrationToken = payload.registrationToken ?? null;
+
+    if (!userExists) {
+      onGoToSignup?.(registrationToken);
+      return;
+    }
+    // userExists: true — token is in cookies, fetch user and log in
+    const userData = await apiService.get('/user');
+    dispatch(setUser(userData?.data ?? userData));
+    dispatch(setIsLogged(true));
+    onLoginSuccess?.();
+  };
+
+  if (step === 'otp') {
+    return (
+      <OtpReceive
+        phone={phone}
+        onVerify={handleOtpVerify}
+        onBack={() => setStep('phone')}
+      />
+    );
+  }
 
   return (
     <div className={styles.loginContent}>
@@ -22,13 +78,14 @@ export default function Login() {
             placeholder="Phone number"
             className={styles.fullWidthInput}
           />
+          {error && <p className={styles.loginError}>{error}</p>}
           <button
             type="button"
             className={`${styles.sendOtpButton} ${isPhoneValid ? styles.sendOtpButtonActive : ''}`}
-            onClick={() => {}}
-            disabled={!isPhoneValid}
+            onClick={handleSendOtp}
+            disabled={!isPhoneValid || loading}
           >
-            send otp
+            {loading ? 'Sending...' : 'send otp'}
           </button>
           <p className={styles.orLoginText}>or Login/Signup with</p>
           <div className={styles.socialIcons}>

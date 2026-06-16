@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserCircle } from '@fortawesome/free-regular-svg-icons';
 import Input from '../shared/input/Input';
 
-export default function Signup() {
+export default function Signup({ onBackToLogin, registrationToken }) {
   const fileInputRef = useRef(null);
   const [profileImage, setProfileImage] = useState(null);
   const [firstName, setFirstName] = useState('');
@@ -36,6 +36,11 @@ export default function Signup() {
 
   return (
     <div className={styles.signupContainer}>
+      {onBackToLogin && (
+        <button type="button" className={styles.backToLogin} onClick={onBackToLogin}>
+          ← Back to login
+        </button>
+      )}
       <h1 className={styles.signupTitle}>Tranzo</h1>
       <div className={styles.uploadSection}>
         <input

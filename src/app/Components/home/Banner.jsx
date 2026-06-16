@@ -2,9 +2,10 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './Banner.module.scss';
-import PrimaryButton from '../shared/buttons/PrimaryButton';
-import SecondaryButton from '../shared/buttons/SecondaryButton';
+import primaryButtonStyles from '../shared/buttons/PrimaryButton.module.scss';
+import secondaryButtonStyles from '../shared/buttons/SecondaryButton.module.scss';
 import Searchbar from '../searchbar/searchbar';
 
 export default function Banner() {
@@ -28,14 +29,12 @@ export default function Banner() {
           Create or join trips with verified travellers and local guides.
           </p>
           <div className={styles.buttonContainer}>
-            <PrimaryButton
-              text="Create a Trip"
-              onClick={() => {}}
-            />
-            <SecondaryButton
-              text="Join a Trip"
-              onClick={() => {}}
-            />
+            <Link href="/trip/create" className={primaryButtonStyles.primaryButton}>
+              <span>Create a Trip</span>
+            </Link>
+            <Link href="/trips" className={secondaryButtonStyles.secondaryButton}>
+              <span>Join a Trip</span>
+            </Link>
           </div>
         </div>
       </div>

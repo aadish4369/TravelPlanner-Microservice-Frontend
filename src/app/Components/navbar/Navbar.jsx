@@ -26,7 +26,7 @@ export default function Navbar() {
       </div>
 
       <Modal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)}>
-        <LoginSignupModal />
+        <LoginSignupModal onLoginSuccess={() => setIsLoginModalOpen(false)} />
       </Modal>
     </nav>
   );

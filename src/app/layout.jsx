@@ -1,5 +1,6 @@
 import React from 'react';
 import Navbar from './Components/navbar/Navbar';
+import StoreProvider from '@/store/StoreProvider';
 import './globals.css';
 
 export const metadata = {
@@ -11,8 +12,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="light">
-        <Navbar />
-        {children}
+        <StoreProvider>
+          <Navbar />
+          {children}
+        </StoreProvider>
       </body>
     </html>
   );

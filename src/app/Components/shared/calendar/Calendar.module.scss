@@ -1,0 +1,9 @@
+// Shared calendar: rounded corners, primary color for selected state
+.calendar {
+  --rdp-accent-color: var(--primary);
+  --rdp-accent-background-color: var(--primary-light);
+  --rdp-day_button-border-radius: var(--radius);
+  --rdp-today-color: var(--primary);
+
+  border-radius: var(--radius);
+}

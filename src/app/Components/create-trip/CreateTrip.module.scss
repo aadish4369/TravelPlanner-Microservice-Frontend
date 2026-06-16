@@ -1,0 +1,124 @@
+.page {
+  display: flex;
+  min-height: calc(100vh - 64px); // below navbar
+  width: 100%;
+}
+
+.statusTracker {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 32px 24px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.trackerTitle {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.trackerDescription {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stepItem {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition: color 0.2s ease;
+  border-radius: var(--radius);
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.stepItemActive .stepButton {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.stepLabel {
+  flex: 1;
+}
+
+.stepDescription {
+  margin: 8px 0 0 40px; // align with label (step number + gap)
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+
+.stepConnector {
+  position: absolute;
+  left: 13px;
+  top: 36px; // 8px button padding + 28px radio icon = bottom of radio
+  bottom: -8px; // extend into next item so line meets next radio (no gap)
+  width: 2px;
+  background: var(--border);
+}
+
+.stepItemCompleted + .stepItem .stepConnector,
+.stepItemActive + .stepItem .stepConnector {
+  background: var(--border);
+}
+
+.content {
+  flex: 1;
+  padding: 32px 40px;
+  overflow: auto;
+}
+
+.stepContent {
+  max-width: 560px;
+}
+
+.stepHeading {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.stepPlaceholder {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}

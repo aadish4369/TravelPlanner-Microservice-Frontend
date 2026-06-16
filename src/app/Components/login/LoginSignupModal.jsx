@@ -1,12 +1,20 @@
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import styles from './LoginSignupModal.module.scss';
 import Login from './login';
 import Signup from './signup';
 
-export default function LoginSignupModal() {
+export default function LoginSignupModal({ onLoginSuccess }) {
+  const [view, setView] = useState('login');
+  const [registrationToken, setRegistrationToken] = useState(null);
+
+  const handleGoToSignup = (token) => {
+    setRegistrationToken(token ?? null);
+    setView('signup');
+  };
+
   return (
     <div className={styles.modalContainer}>
       <div className={styles.imageSection}>
@@ -21,8 +29,17 @@ export default function LoginSignupModal() {
         </div>
       </div>
       <div className={styles.formSection}>
-        {/* <Login /> */}
-        <Signup />
+        {view === 'login' ? (
+          <Login
+            onGoToSignup={handleGoToSignup}
+            onLoginSuccess={onLoginSuccess}
+          />
+        ) : (
+          <Signup
+            onBackToLogin={() => setView('login')}
+            registrationToken={registrationToken}
+          />
+        )}
       </div>
     </div>
   );
